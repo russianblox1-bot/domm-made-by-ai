@@ -1,0 +1,5 @@
+{
+  "name": "Doom-like Raycaster",
+  "description": "A retro 2.5D first-person shooter inspired by Doom, featuring a custom raycasting engine, enemies, and classic HUD.",
+  "requestFramePermissions": []
+}
