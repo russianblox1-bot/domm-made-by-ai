@@ -14,7 +14,7 @@ type ProcessResponse struct {
 	Status string `json:"status"`
 	Text string `json:"text"`
 	Coordinator string `json:"coordinator"`
-	BackgroundLanguages []string `json:"background_languages"`
+	PlannedLanguages []string `json:"planned_languages"`
 	Note string `json:"note"`
 }
 
@@ -23,7 +23,7 @@ var languages = []string{"Go","Java","C#","JavaScript","TypeScript","Kotlin","Sw
 func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, map[string]any{"status":"ok","service":"coolgpt-polyglot-worker","coordinator":"Go","configured_languages":languages})
+		writeJSON(w, map[string]any{"status":"ok","service":"coolgpt-polyglot-worker","coordinator":"Go","active_languages":[]string{"Go"},"planned_languages":languages})
 	})
 	mux.HandleFunc("/v1/process", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost { http.Error(w,"method not allowed",http.StatusMethodNotAllowed); return }
@@ -34,7 +34,7 @@ func main() {
 		if len(req.Text) > 12000 { http.Error(w,"text too long",http.StatusRequestEntityTooLarge); return }
 		writeJSON(w, ProcessResponse{
 			Status:"ok", Text:req.Text, Coordinator:"Go",
-			BackgroundLanguages:languages,
+			PlannedLanguages:languages,
 			Note:"Polyglot routing layer is online. Groq remains the AI inference provider; language runtimes are added as isolated adapters, not independent AI models.",
 		})
 	})
